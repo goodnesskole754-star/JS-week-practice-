@@ -1,0 +1,18 @@
+<!Doctype HTML>
+<html>
+    <head>
+        <title>Day 2</title>
+    </head>
+    <body>
+        <h2>Day 2 Basis</h2>
+        <input id="myInput" placeholder="type your favourite food" type="text">
+        <button onclick="showfavouritefood()">Show</button>
+        <p id="result"></p>
+        <script>
+            function showfavouritefood() {
+                let favouritefood= document.getElementById("myInput").value;
+                document.getElementById("result").textContent="my favourite food is" + "" + favouritefood;
+            }
+            </script>
+            </body>
+            </html>
