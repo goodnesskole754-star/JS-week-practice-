@@ -1,0 +1,19 @@
+<!Doctype HTML>
+<html>
+    <head>
+        <title>Day 3</title>
+    </head>
+    <body>
+        <h2>Day 3 basis</h2>
+        <form id="myForm">
+            <input id="username" placeholder="Enter your username" type="text" >
+            <input id="password" placeholder="Enter your password" type="text">
+            <button type="submit">Submit</button>
+            </form>
+            <script>
+                document.getElementById("myForm").addEventListener("submit", function(event) {
+                    alert("The form stopped! you typed: " + document.getElementById("username").value);
+                    alert("The form has stopped! you typed: " + document.getElementById("password").value);
+                    
+                })
+            </script>
