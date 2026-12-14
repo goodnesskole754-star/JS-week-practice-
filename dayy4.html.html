@@ -1,0 +1,40 @@
+<!Doctype HTML>
+<html>
+    <head>
+        <title>Day 4</title>
+    </head>
+    <body>
+        <h2>Day 4 form validation</h2>
+        <form onsubmit="return checkForm()" novalidate>
+            <input type="text" id="name" placeholder="Enter your name">
+            <input type="text" id="email" placeholder="Enter your email">
+            <input type="text" id="password" placeholder="Enter your password">
+            <p id="error"></p>
+            <button type="submit">Submit</button>
+        </form>
+        <script>
+            function checkForm() {
+                let name= document.getElementById("name").value;
+                let email= document.getElementById("email").value;
+                let password= document.getElementById("password").value;
+                let error= document.getElementById("error");
+                error.style.color = "pink";
+                
+                if (name==="") {
+                    error.textContent = "please enter your name";
+                    return false;
+                }
+                    if (!email.includes("@")) {
+                        error.textContent = "please enter a valid email";
+                        return false;
+                    }
+                        if (password.length < 6) {
+                            error.textContent = "Password too short";
+                            return false;
+                         } 
+                         error.textContent = "";
+                         return true;
+                        }
+        </script>
+        </body>
+        </html>
