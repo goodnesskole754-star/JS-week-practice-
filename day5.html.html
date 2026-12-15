@@ -1,0 +1,21 @@
+<!Doctype HTML>
+<html>
+    <head>
+        <title> day 5</title>
+    </head>
+    <body>
+        <h2>Day 5 JS and PHP</h2>
+        <input type="text" id="searchBox" placeholder="type your name">
+        <button onClick="doSearch">Search</button>
+        <div id="results"></div>
+        <script>
+            function doSearch() {
+                let word= document.getElementById("searchBox").value;
+                fetch("search.php?q=" + word).then(response => response.text()).then(data => {
+                    document.getElementById("results").innerHTML = data;
+                });
+            }
+            </script>
+            </body>
+            </html>
+
