@@ -8,7 +8,7 @@ foreach ($names as $name) {
     }
 }
 if ($found ==="") {
-    echo "there are n results found" . $q;
+    echo "there are no results found" . $q;
 } else {
     echo $found;
 }
