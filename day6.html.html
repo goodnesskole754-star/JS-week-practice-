@@ -1,0 +1,43 @@
+<!Doctype HTML>
+<html>
+    <head>
+        <title>Day6</title>
+    </head>
+    <body>
+        <h2>Register form</h2>
+        <form id="RegisterForm">
+            <input type="text" id="name" placeholder="enter your name">
+            <input type="text" id="email" placeholder="enter your email">
+            <input type="password" id="password" placeholder="enter password">
+            <button type= "button" onclick= "togglePassword()">👁️</button><br><br>
+            <button type="submit">Register</button>
+            <button type= "button" onclick="deleteBooking()">Delete</button>
+        </form>
+        <p id="results"></p>
+        <script>
+            function togglePassword() {
+                let pass= document.getElementById("password");
+                if (pass.type==="password") {
+                    pass.type="text";
+                }
+                else {
+                    pass.type="password";
+                }
+            }
+            function deleteBooking() {
+                if(confirm("are you sure you want to delete?")) {
+                    alert("deleted!!");
+                }
+            }
+            document.getElementById("RegisterForm").addEventListener("submit", function(event) {
+                event.preventDefault();
+                let results = document.getElementById("results");
+                results.textContent = "Registered";
+
+                setTimeout(function() {
+                    results.textContent="";
+                }, 3000);
+            });
+        </script>
+    </body>
+</html>
