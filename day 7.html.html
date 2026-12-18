@@ -1,0 +1,47 @@
+<!Doctype HTML>
+<html>
+    <head>
+        <title>Day 7 mini project</title>
+    </head>
+    <body>
+        <h2>Booking form</h2>
+        <form onsubmit="return BookingForm()" novalidate>
+            <input type="text" id="name" placeholder="Please enter your name">
+            <input type="number" id="date" placeholder="Please enter the date">
+            <input type="text" id="service" placeholder="Haircut/Nails/Car Wash">
+            <p id="results"></p>
+            <button type="submit">Submit</button>
+        </form>
+        <script>
+            function BookingForm() {
+                let name= document.getElementById("name").value;
+                let date= document.getElementById("date").value;
+                let service= document.getElementById("service").value;
+                let error= document.getElementById("error");
+                error.style.color = "red";
+
+                if (name==="") {
+                    error.textContent= "please enter your name";
+                    return false;
+                }
+                if (date==="") {
+                    error.textContent= "please enter the date";
+                    return false;
+                }
+                if (service != "Haircut" && service != "Nails" && service != "Car Wash") {
+                    error.textContent= "please enter the correct service";
+                    return false;
+                }
+                error.textContent= "";
+                return true;
+
+                if(confirm("are you sure you want to book this hairstyle?")) {
+                    alert("the bookintg is confirmed");
+                    return true;
+                } else {
+                    return false;
+                }
+            }
+        </script>
+    </body>
+</html>
